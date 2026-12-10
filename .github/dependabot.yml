@@ -1,0 +1,21 @@
+# set update schedule for github actions
+
+version: 2
+updates:
+  # enable version updates for github actions
+  - package-ecosystem: "github-actions"
+    # look for github actions in the root directory
+    directory: "/"
+    # check for updates weekly
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+    # wait 7 days after release before opening version update PRs
+    cooldown:
+      default-days: 7
+    commit-message:
+      include: "scope"
+      prefix: "chore"
+    labels:
+      - "dependencies"
