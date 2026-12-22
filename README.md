@@ -12,7 +12,9 @@ Personal collection of reusable AI agent skills following the open `SKILL.md` fo
 ├── .github/
 │   ├── CODEOWNERS
 │   ├── dependabot.yml
-│   └── stale.yml
+│   ├── stale.yml
+│   └── workflows/
+│       └── validate.yml
 ├── AGENTS.md
 ├── LICENSE
 ├── Makefile
@@ -39,7 +41,7 @@ Personal collection of reusable AI agent skills following the open `SKILL.md` fo
 | [`bootstrap-agents-md`](skills/bootstrap-agents-md/SKILL.md) | Analyzes a repository and creates or updates a concise, tool-agnostic `AGENTS.md` (Antigravity & GitHub Copilot CLI), reporting optional maintenance findings without touching other files. |
 | [`commit-plan`](skills/commit-plan/SKILL.md) | Analyzes uncommitted Git changes, runs read-only preflight checks, and outputs an atomic commit order with single-line English Conventional Commit messages and copy-pasteable `git add && git commit` commands. |
 | [`harden-github-actions`](skills/harden-github-actions/SKILL.md) | Pins GitHub Actions in workflows and composite actions to verified 40-char commit SHAs, enforces least-privilege `permissions:`, configures Dependabot cooldown/schedule, and reports workflow security risks. |
-| [`init-repo`](skills/init-repo/SKILL.md) | Populates an existing Git repository with minimal baseline files (`README.md`, MIT `LICENSE`, `.github/dependabot.yml`, `.github/stale.yml`, `.github/CODEOWNERS`, `.gitignore`) without overwriting existing files. |
+| [`init-repo`](skills/init-repo/SKILL.md) | Populates an existing Git repository with minimal baseline files (`README.md`, MIT `LICENSE`, `.github/stale.yml`, `.github/CODEOWNERS`, `.gitignore`, and `.github/dependabot.yml` when workflows or manifests exist) without overwriting existing files. |
 | [`prepare-release`](skills/prepare-release/SKILL.md) | Prepares a SemVer release by updating `CHANGELOG.md` (Keep a Changelog with compare links) and project version files, running release preflight checks, and outputting copy-pasteable branch, commit, and annotated tag commands. |
 
 ## Installation
