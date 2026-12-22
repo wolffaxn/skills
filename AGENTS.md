@@ -9,7 +9,7 @@ This repository stores personal, reusable **Agent Skills** (`skills/<name>/SKILL
 - **Format:** Plain Markdown (`SKILL.md`) with minimal YAML frontmatter (`name`, `description`)
 - **Tooling:** POSIX shell + `make` (`Makefile`), no build step or external runtime dependencies
 - **Platforms:** macOS (Apple Silicon) and Linux (`amd64`)
-- **Automation:** GitHub repository metadata in `.github/` (`CODEOWNERS`, `dependabot.yml`, `stale.yml`); no CI workflows configured yet
+- **Automation:** GitHub Actions CI (`.github/workflows/validate.yml` running `make validate`) and repository metadata in `.github/` (`CODEOWNERS`, `dependabot.yml`, `stale.yml`)
 
 ## Repository Structure
 
@@ -18,7 +18,7 @@ This repository stores personal, reusable **Agent Skills** (`skills/<name>/SKILL
 - `skills/<skill-name>/references/` – Optional detailed reference docs for progressive disclosure (e.g., `skills/init-repo/references/templates.md`)
 - `Makefile` – Targets (`help`, `validate`, `install`, `uninstall`, `status`) to validate and symlink skills into Antigravity and GitHub Copilot CLI
 - `README.md` – Skill catalog, repository tree, and installation instructions
-- `.github/` – Repository ownership (`CODEOWNERS`), Dependabot config (`dependabot.yml`), and stale issue policy (`stale.yml`)
+- `.github/` – CI validation workflow (`workflows/validate.yml`), repository ownership (`CODEOWNERS`), Dependabot config (`dependabot.yml`), and stale issue policy (`stale.yml`)
 - `LICENSE` – MIT License
 
 ## Build, Run & Verification Commands
