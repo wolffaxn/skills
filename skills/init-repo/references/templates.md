@@ -53,7 +53,9 @@ SOFTWARE.
 
 ---
 
-## `.github/dependabot.yml`
+## `.github/dependabot.yml` (conditional)
+
+Create only when matching workflow files (`.github/workflows/*.yml`, `.github/workflows/*.yaml`, `action.yml`, `action.yaml`) or stack manifest files already exist in the repository; otherwise Dependabot fails with `dependency_file_not_found`. Include only ecosystems whose files exist.
 
 ```yaml
 # set update schedule for github actions
