@@ -58,25 +58,24 @@ SOFTWARE.
 Create only when matching workflow files (`.github/workflows/*.yml`, `.github/workflows/*.yaml`, `action.yml`, `action.yaml`) or stack manifest files already exist in the repository; otherwise Dependabot fails with `dependency_file_not_found`. Include only ecosystems whose files exist.
 
 ```yaml
-# set update schedule for github actions
-
 version: 2
 updates:
-  # enable version updates for github actions
   - package-ecosystem: "github-actions"
-    # look for github actions in the root directory
     directory: "/"
-    # check for updates weekly
     schedule:
       interval: "weekly"
-      day: "monday"
-      time: "06:00"
-    # wait 7 days after release before opening version update PRs
     cooldown:
       default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
     commit-message:
-      include: "scope"
-      prefix: "chore"
+      prefix: "chore(ci)"
     labels:
       - "dependencies"
 ```

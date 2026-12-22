@@ -72,7 +72,7 @@ Check `.github/dependabot.yml`:
 
 - **If it exists:** Preserve all existing package ecosystems and custom settings. Ensure a `github-actions` entry exists and has:
   - `cooldown.default-days: 7` (if an existing `default-days` is already `> 7`, keep the stricter value; **never** use `semver-major-days`, `semver-minor-days`, or `semver-patch-days` on `github-actions`, as Dependabot does not support them for this ecosystem).
-  - `schedule.interval: "weekly"` (e.g., `day: "monday"`, `time: "06:00"`) aligned with the 7-day cooldown.
+  - `schedule.interval: "weekly"` aligned with the 7-day cooldown.
 - **If it does not exist:** Create `.github/dependabot.yml` for `github-actions`:
   ```yaml
   version: 2
@@ -81,13 +81,18 @@ Check `.github/dependabot.yml`:
       directory: "/"
       schedule:
         interval: "weekly"
-        day: "monday"
-        time: "06:00"
       cooldown:
         default-days: 7
+      open-pull-requests-limit: 3
+      groups:
+        github-actions:
+          patterns:
+            - "*"
+          update-types:
+            - "minor"
+            - "patch"
       commit-message:
-        prefix: "chore"
-        include: "scope"
+        prefix: "chore(ci)"
       labels:
         - "dependencies"
   ```

@@ -60,7 +60,7 @@ For each baseline file, create it only if it does not already exist:
 3. **`.github/dependabot.yml` (conditional):** Create only when at least one supported ecosystem already has matching files in the repository (otherwise Dependabot fails every run with `dependency_file_not_found`):
    - Add `github-actions` only when `.github/workflows/*.yml`, `.github/workflows/*.yaml`, `action.yml`, or `action.yaml` exists.
    - Add a stack ecosystem (e.g., `gomod`, `npm`, `cargo`, `pip`) only when its corresponding manifest file already exists in the repository.
-   - Configure each included ecosystem with `schedule.interval: "weekly"` (`day: "monday"`, `time: "06:00"`), `cooldown.default-days: 7`, `commit-message` (`prefix: "chore"`, `include: "scope"`), and `labels: ["dependencies"]`.
+   - Configure each included ecosystem with `schedule.interval: "weekly"`, `cooldown.default-days: 7`, `open-pull-requests-limit: 3`, `labels: ["dependencies"]`, grouped `minor`/`patch` updates where appropriate, and Conventional Commit `commit-message` settings (e.g., `prefix: "chore(ci)"` for `github-actions`).
    - If no matching workflow or manifest files exist yet, skip creating `.github/dependabot.yml` and report why in the summary.
 4. **`.github/stale.yml`:** Standard stale issue policy (60 days until stale, 7 days until close, `security` exempt, label `wont-fix`).
 5. **`.github/CODEOWNERS`:** `* @<GITHUB_OWNER>`.
